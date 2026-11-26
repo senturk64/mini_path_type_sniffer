@@ -17,3 +17,10 @@ sniff("/no/such/path")     # 'missing'
 ## Edge case
 
 A symlink loop (two symlinks pointing at each other) is reported as `broken symlink` because `os.path.exists` returns `False` for a loop.  This is the same behaviour as the standard library's `os.path.exists` and is the only reasonable choice without adding cycle detection.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
